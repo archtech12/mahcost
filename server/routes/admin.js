@@ -6,7 +6,7 @@ const Program = require('../models/Program');
 const Subject = require('../models/Subject');
 const Inquiry = require('../models/Inquiry');
 const Payment = require('../models/Payment'); // Add this import
-const Payment = require('../models/Payment'); // Add this import
+
 const Settings = require('../models/Settings');
 const multer = require('multer');
 const { stringify } = require('csv-stringify/sync');
