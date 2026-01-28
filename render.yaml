@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: macohst-frontend
+    env: node
+    buildCommand: npm run build
+    startCommand: node server.js
+    rootDir: client
+    staticPublish: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: VITE_API_URL
+        value: https://api.macohst.edu.ng/api
+      - key: VITE_CLIENT_URL
+        value: https://awufking.com.ng
+      - key: VITE_PAYSTACK_PUBLIC_KEY
+        value: pk_test_711c8d31bd571db41e6fe74eb23aa6b9dec8e749
+
+  - type: web
+    name: macohst-api
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    rootDir: server
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: CLIENT_URL
+        value: https://awufking.com.ng
+      - key: API_URL
+        value: https://api.macohst.edu.ng
+      - key: MONGODB_URI
+        value: mongodb+srv://amina2bashir_db_user:Amina2bashir@macohst-cluster.v4jgzps.mongodb.net/macohst-college?retryWrites=true&w=majority
+      - key: JWT_SECRET
+        value: your_production_jwt_secret_key_here_minimum_32_chars
+      - key: JWT_ADMIN_SECRET
+        value: your_production_admin_jwt_secret_key_here_minimum_32_chars
+      - key: JWT_EXPIRES_IN
+        value: 7d
